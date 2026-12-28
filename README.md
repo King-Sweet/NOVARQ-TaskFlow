@@ -18,14 +18,19 @@ A secure, responsive task-management workspace built for the ATF AI Challenge. U
 - Supabase JavaScript client v2
 - Vercel hosting
 
-## Hosting
-The production frontend is deployed on Vercel. **Live URL:** https://novarq-taskflow.vercel.app. The source repository is https://github.com/King-Sweet/NOVARQ-TaskFlow. The current production build was deployed from a snapshot of the GitHub source.
+## Live application and source
+- **Live application:** https://novarq-taskflow.vercel.app
+- **GitHub repository:** https://github.com/King-Sweet/NOVARQ-TaskFlow
+- **Hosting:** Vercel
+- **Database and authentication:** Supabase
+
+The production deployment is marked READY in Vercel. The production URL and account flows have been tested manually.
 
 ## Database setup
-1. Open the Supabase SQL Editor for the project.
+1. Open the Supabase SQL Editor for your project.
 2. Run the SQL in `supabase/migrations/202612280001_taskflow_schema.sql`.
 3. Confirm that `task_lists` and `tasks` exist in the `public` schema and that RLS is enabled.
-4. In Supabase Authentication URL Configuration, set the Site URL to the deployed HTTPS Vercel URL. Add that URL and its auth callback path to the allowed redirect URLs. Do not use localhost as the production Site URL.
+4. In Supabase Authentication URL Configuration, set the Site URL to the deployed HTTPS Vercel URL and add the production URL to the allowed redirect URLs.
 
 ## Environment variables
 Create a local `.env.local` file (never commit it) with:
@@ -54,24 +59,23 @@ npm run preview
 
 ## Authentication and data security
 - Passwords are handled by Supabase Auth; this application does not store passwords.
-- RLS policies require `auth.uid() = user_id` for every list and task operation.
+- RLS policies restrict list and task access to the authenticated user's `auth.uid()`.
 - Task inserts and updates also verify that the referenced list belongs to the signed-in user.
 - Anonymous access is revoked from application tables.
 - The browser uses only the publishable key; authorization is enforced by PostgreSQL policies.
 
-## ATF review test
-1. Create a new account using an email address you control.
-2. Confirm the email if Supabase email confirmation is enabled, then sign in.
-3. Create a list named `ATF Review`.
-4. Add one task named `Completed sample task` and mark it complete.
-5. Add another task named `Open sample task` and leave it open.
-6. Confirm the summary shows one completed and one open task.
-7. Sign out and sign in again to confirm persistence.
-8. If possible, sign in with a second account and confirm the first account's list and tasks are not visible.
+## Manual verification completed
+- Account sign-up, sign-in, sign-out, and sign-in again.
+- Task creation, completion, and task statistics.
+- Task persistence after refreshing the application.
+- Separate dashboards for two different accounts.
+- Cross-account privacy check: a task created in the second account did not appear in the original account.
 
-Do not publish test-account passwords in this repository or README.
+## Known issues and operational notes
+- Email confirmation and delivery behavior depend on the Supabase project's Auth email configuration.
+- The account menu currently uses an arrow control for sign-out; a clearly labeled Sign Out action and account settings would improve usability.
+- Supabase's security advisor previously reported that leaked-password protection is disabled. This optional Auth protection has not been confirmed enabled.
+- Automated end-to-end testing and a fresh local production build have not been independently verified in this submission session.
 
-## Known issues / deployment checklist
-- Email delivery and confirmation behavior depend on the Supabase project's Auth email configuration.
-- The deployed HTTPS URL must be added to Supabase Auth Site URL and allowed redirect URLs after the first Vercel deployment.
-- Live production behavior must be verified after Vercel environment variables are configured and the database migration has been applied.
+## ATF review test account
+Create or use a dedicated test account. Add at least one completed task and one open task, and provide the test credentials privately through the ATF submission process if requested. **Never publish test-account passwords in this repository or README.**
