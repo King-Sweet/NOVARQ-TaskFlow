@@ -5,8 +5,8 @@ A secure, responsive task-management workspace built for the ATF AI Challenge. U
 ## Features
 - Supabase email/password authentication with persistent sessions.
 - Private user-owned lists and tasks.
-- Create and delete task lists.
-- Create, complete, filter, and delete tasks.
+- Create, rename, and delete task lists, with a confirmation before list deletion.
+- Create, edit, complete, reopen, filter, and delete tasks.
 - Progress overview with total, open, completed, and completion-rate statistics.
 - Responsive interface for mobile and desktop.
 - PostgreSQL row-level security (RLS) on every application table.
@@ -66,7 +66,8 @@ npm run preview
 
 ## Manual verification completed
 - Account sign-up, sign-in, sign-out, and sign-in again.
-- Task creation, completion, and task statistics.
+- Task creation, editing, completion, reopening, and task statistics.
+- List creation, renaming, and confirmed deletion.
 - Task persistence after refreshing the application.
 - Separate dashboards for two different accounts.
 - Cross-account privacy check: a task created in the second account did not appear in the original account.
