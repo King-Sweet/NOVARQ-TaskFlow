@@ -19,7 +19,7 @@ A secure, responsive task-management workspace built for the ATF AI Challenge. U
 - Vercel hosting
 
 ## Hosting
-The production frontend is intended to be deployed on Vercel and connected to this GitHub repository. Set the environment variables listed below in Vercel before deployment.
+The production frontend is deployed on Vercel. **Live URL:** https://novarq-taskflow.vercel.app. The source repository is https://github.com/King-Sweet/NOVARQ-TaskFlow. The current production build was deployed from a snapshot of the GitHub source.
 
 ## Database setup
 1. Open the Supabase SQL Editor for the project.
