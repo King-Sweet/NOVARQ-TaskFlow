@@ -27,9 +27,34 @@ function App() {
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true) })
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
-    return () => data.subscription.unsubscribe()
+    let mounted = true
+    const timeout = window.setTimeout(() => {
+      if (mounted) {
+        setNotice('Session check is taking too long. Please sign in again.')
+        setAuthReady(true)
+      }
+    }, 10000)
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
+      if (mounted) setSession(next)
+    })
+    supabase.auth.getSession()
+      .then(({ data: sessionData, error }) => {
+        if (!mounted) return
+        if (error) setNotice(error.message)
+        setSession(sessionData.session)
+      })
+      .catch((error: unknown) => {
+        if (mounted) setNotice(error instanceof Error ? error.message : 'Could not restore your session. Please sign in again.')
+      })
+      .finally(() => {
+        window.clearTimeout(timeout)
+        if (mounted) setAuthReady(true)
+      })
+    return () => {
+      mounted = false
+      window.clearTimeout(timeout)
+      data.subscription.unsubscribe()
+    }
   }, [])
 
   const loadLists = useCallback(async () => {
